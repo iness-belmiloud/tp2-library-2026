@@ -129,4 +129,11 @@ public class Library {
     public List<Loan> getLoans() {
         return Collections.unmodifiableList(loans);
     }
+ // Search books by title
+    public List<Book> searchByTitle1(String title) {
+        return books.values().stream()
+                .filter(book -> book.getTitle().toLowerCase()
+                        .contains(title.toLowerCase()))
+                .toList();
+    }
 }
