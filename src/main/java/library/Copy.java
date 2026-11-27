@@ -1,3 +1,4 @@
+// Copy entity for library management
 package library;
 
 public class Copy {
