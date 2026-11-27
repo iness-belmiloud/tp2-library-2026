@@ -179,5 +179,17 @@ class LibraryTest {
         library.returnCopy("C-001", DAY.plusDays(5));
 
         assertFalse(loan.isOpen());
+    }@Test
+    void duplicateMemberCausesException() {
+
+        Library library = new Library();
+
+        Member member = new Member("M1", "Ahmed");
+
+        library.registerMember(member);
+
+        assertThrows(IllegalArgumentException.class, () ->
+            library.registerMember(new Member("M1", "Ali"))
+        );
     }
 }
