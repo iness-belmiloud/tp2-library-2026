@@ -1,3 +1,4 @@
+// Book entity for library management
 package library;
 
 import java.util.Objects;
