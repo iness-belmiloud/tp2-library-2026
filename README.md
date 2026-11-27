@@ -17,3 +17,4 @@ Java application for library management.
 - Maven
 - JUnit 5
 - Git
+Project verification completed.
