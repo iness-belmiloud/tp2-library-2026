@@ -1,4 +1,4 @@
-# Library management - TP 2
+# Library management application - TP 2
 
 Java application for library management.
 
