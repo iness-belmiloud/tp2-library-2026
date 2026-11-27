@@ -18,3 +18,4 @@ Java application for library management.
 - JUnit 5
 - Git
 Project verification completed.
+Local change from the original project.
