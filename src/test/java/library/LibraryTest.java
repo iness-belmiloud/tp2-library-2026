@@ -157,5 +157,27 @@ class LibraryTest {
                 1,
                 library.searchByTitle("software").size()
         );
+    }@Test
+    void unknownMemberCausesException() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> library.lend("UNKNOWN", "C-001", DAY)
+        );
+    }@Test
+    void cannotReturnCopyThatWasNotLent() {
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> library.returnCopy("C-001", DAY)
+        );
+    }@Test
+    void returningCopyClosesLoan() {
+
+        Loan loan = library.lend("M-01", "C-001", DAY);
+
+        library.returnCopy("C-001", DAY.plusDays(5));
+
+        assertFalse(loan.isOpen());
     }
 }
