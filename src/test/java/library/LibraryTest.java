@@ -191,5 +191,60 @@ class LibraryTest {
         assertThrows(IllegalArgumentException.class, () ->
             library.registerMember(new Member("M1", "Ali"))
         );
+    }@Test
+    void cannotAddCopyForUnknownBook() {
+
+        Book unknownBook = new Book(
+                "UNKNOWN-ISBN", "Unknown Book", 2020
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> library.addCopy(
+                        new Copy("C-999", unknownBook)
+                )
+        );
+    }@Test
+    void cannotAddDuplicateCopy() {
+
+        Book book = new Book(
+                ISBN, "Software Engineering", 2016
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> library.addCopy(
+                        new Copy("C-001", book)
+                )
+        );
+    }@Test
+    void cannotReturnCopyBeforeLoanDate() {
+
+        Loan loan = library.lend(
+                "M-01", "C-001", DAY
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> loan.returnCopy(DAY.minusDays(1))
+        );
+    }@Test
+    void cannotReturnLoanTwice() {
+
+        library.lend("M-01", "C-001", DAY);
+
+        library.returnCopy("C-001", DAY.plusDays(5));
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> library.returnCopy("C-001", DAY.plusDays(6))
+        );
+    }@Test
+    void cannotLendUnknownCopy() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> library.lend("M-01", "UNKNOWN", DAY)
+        );
     }
 }
